@@ -7,6 +7,9 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
+  "scripts":{
+    "start": "node server.js"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Harshitalavania04/realtime-chat-app.git"
@@ -17,5 +20,8 @@
   "bugs": {
     "url": "https://github.com/Harshitalavania04/realtime-chat-app/issues"
   },
-  "homepage": "https://github.com/Harshitalavania04/realtime-chat-app#readme"
+  "homepage": "https://github.com/Harshitalavania04/realtime-chat-app#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10"
+  }
 }
