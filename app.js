@@ -7,6 +7,7 @@ import echoRoutes from './routes/echo.routes.js';
 import healthRoutes from './routes/health.routes.js';
 
 
+
 const app = express();
 
 app.use(cors());
@@ -17,6 +18,7 @@ app.get('/',(req,res)=>res.send('Hello'));
 app.use('/api/echo',echoRoutes);
 app.get('/boom',(req,res)=>{throw new Error('server tut gyaa');});
 app.use('/api/health',healthRoutes);
+
 
 app.use(notFoundHandler);
 app.use(errorHandler);
