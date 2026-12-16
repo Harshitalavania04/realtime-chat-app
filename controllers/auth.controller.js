@@ -1,7 +1,9 @@
 import bcrypt from 'bcrypt';
-import {createSender} from '../models/sender.model.js';
+import {createSender,findByEmail} from '../models/sender.model.js';
+import { signToken } from '../config/jwt.js';
 
 const SALT_ROUNDS=10;
+const DUMMY_HASH= await bcrypt.hash('dummy-password-for-timing',SALT_ROUNDS);
 
 export async function register(req,res,next){
     try{
@@ -16,3 +18,30 @@ export async function register(req,res,next){
         next(err);
     }
 }
+
+export async function login(req,res,next){
+    try{
+        const {email,password} = req.body;
+
+        const sender = await findByEmail(email);
+
+        const hashToCheck = sender? sender.password_hash : DUMMY_HASH;
+        const passwordOk = await bcrypt.compare(password,hashToCheck);
+
+        if(!sender || !passwordOk){
+            const err = new Error('Email ya Password galat hai');
+            err.status = 401;
+            throw err;
+        }
+
+        const token = signToken(sender);
+
+        res.json({
+            token,
+            sender: {id: sender.id, username: sender.username, email: sender.email},
+        });
+    }catch(err){
+        next(err);
+    }
+}
+

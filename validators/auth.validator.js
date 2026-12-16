@@ -17,3 +17,8 @@ export const registerSchema = z.object({
     .min(8,'minimum length of password is 8 characters')
     .max(72,'password li lenght 72 characters se jyada nahi'),
 });
+
+export const loginSchema = z.object({
+    email: z.string().trim().toLowerCase().email('email sahi format mein do'),
+    password: z.string().min(1,'minimum 1 character required').max(72,'password cannot be more than 72 characters'),
+});
