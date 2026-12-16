@@ -1,5 +1,5 @@
 import bcrypt from 'bcrypt';
-import {createSender,findByEmail} from '../models/sender.model.js';
+import {createSender,findByEmail,findById} from '../models/sender.model.js';
 import { signToken } from '../config/jwt.js';
 
 const SALT_ROUNDS=10;
@@ -40,6 +40,21 @@ export async function login(req,res,next){
             token,
             sender: {id: sender.id, username: sender.username, email: sender.email},
         });
+    }catch(err){
+        next(err);
+    }
+}
+
+export async function me(req,res,next){
+    try{
+        const sender = await findById(req.user.id);
+
+        if(!sender){
+            const err = new Error('Sender ka account ab maujood nahi hai');
+            err.status=401;
+            throw err;
+        }
+        res.json({sender});
     }catch(err){
         next(err);
     }
