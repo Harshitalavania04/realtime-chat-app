@@ -4,7 +4,7 @@ import { findByUsername } from '../models/sender.model.js';
 export async function createGroup(req,res,next){
     try{ 
         const {name} = req.body;
-        const id = await createGroupWithCreator(name,name.user.id);
+        const id = await createGroupWithCreator(name,req.user.id);
         
         res.status(201).json({group: {id,name} });
    }catch(err){
@@ -14,7 +14,7 @@ export async function createGroup(req,res,next){
 
 export async function listMyGroups(req,res,next){
     try{
-        const group = await listGroupsForSender(req.user.id);
+        const groups = await listGroupsForSender(req.user.id);
         res.json({groups});
     }catch(err){
         next(err);
@@ -23,7 +23,7 @@ export async function listMyGroups(req,res,next){
 
 export async function addGroupMember(req,res,next){
     try{
-        const username = req.body;
+        const {username} = req.body;
 
         const sender = await findByUsername(username);
         if(!sender){

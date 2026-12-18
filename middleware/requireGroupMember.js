@@ -10,7 +10,7 @@ export async function requireGroupMember(req,res,next){
     try{
         const raw = req.params.groupId;
 
-        if(!/^\d$/.test(raw)){
+        if(!/^\d+$/.test(raw)){
             throw httpError(400,'groupId ek number hona chahiye');        
         }
         const groupId= Number(raw);
@@ -21,7 +21,7 @@ export async function requireGroupMember(req,res,next){
             throw httpError(404,'Group nahi mila');
         }
 
-        const member = await isMember(senderId);
+        const member = await isMember(groupId,req.user.id);
 
         if(!member){
             throw httpError(403,'Tum is group ke member nahi ho');

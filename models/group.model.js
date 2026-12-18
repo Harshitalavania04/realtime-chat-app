@@ -28,7 +28,7 @@ export async function createGroupWithCreator(name,creatorId){
 }
 
 export async function findGroupById(groupId){
-    const rows = await pool.execute(
+    const [rows] = await pool.execute(
         'SELECT id,name,created_by,created_at FROM chat_groups WHERE id=?',
         [groupId]
     );
@@ -36,7 +36,7 @@ export async function findGroupById(groupId){
 }
 
 export async function isMember(groupId,senderId){
-    const rows = await pool.execute(
+    const [rows] = await pool.execute(
         'SELECT 1 FROM group_members where group_id =? and sender_id =? ',
         [groupId,senderId]
     );
@@ -44,8 +44,8 @@ export async function isMember(groupId,senderId){
 }
 
 export async function listGroupsForSender(senderId){
-    const rows = await pool.execute(
-        'SELECT g.id,g.name,g.created_at FROM group_member gm JOIN chat_groups ON g.id=gm.group_id WHERE gm.sender_id=? ORDER BY g.id dESC',
+    const [rows] = await pool.execute(
+        'SELECT g.id,g.name,g.created_at FROM group_members gm JOIN chat_groups g ON g.id=gm.group_id WHERE gm.sender_id=? ORDER BY g.id dESC',
         [senderId]
     );
     return rows;
@@ -60,7 +60,7 @@ export async function addMember(groupId,senderId) {
     }catch(err){
         if(err.code === 'ER_DUP_ENTRY'){
             const conflict = new Error('Ye sender pehle se is group ka member hai');
-            conflict.status = 429;
+            conflict.status = 409;
             throw conflict;
         }
         throw err;

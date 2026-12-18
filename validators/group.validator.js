@@ -9,7 +9,7 @@ export const createGroupSchema = z.object({
 });
 
 export const addMemberSchema = z.object({
-    name : z
+    username : z
     .string()
     .trim()
     .min(1,'at least ek character ka username')
