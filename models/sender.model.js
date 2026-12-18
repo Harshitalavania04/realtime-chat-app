@@ -32,3 +32,11 @@ export async function findById(id) {
     );
     return rows[0] ?? null;
 }
+
+export async function findByUsername(username) {
+    const [rows] = await pool.execute(
+        'SELECT id,username from senders where username = ?',
+        [username]
+    );
+    return rows[0] ?? null;
+}

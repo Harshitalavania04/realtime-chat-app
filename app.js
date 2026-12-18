@@ -8,6 +8,7 @@ import echoRoutes from './routes/echo.routes.js';
 import healthRoutes from './routes/health.routes.js';
 import authRoutes from './routes/auth.routes.js';
 import { apiLimiter } from './middleware/rateLimiter.js';
+import groupRoutes from './routes/group.routes.js';
 
 
 const app = express();
@@ -23,6 +24,7 @@ app.use('/api/echo',echoRoutes);
 app.get('/boom',(req,res)=>{throw new Error('server tut gyaa');});
 app.use('/api/health',healthRoutes);
 app.use('/api/auth',authRoutes);
+app.use('/api/groups',groupRoutes);
 
 
 app.use(notFoundHandler);

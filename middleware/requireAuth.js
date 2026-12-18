@@ -21,7 +21,7 @@ export function requireAuth(req, res, next) {
 
   try {
     const payload = verifyToken(token);
-    req.user = { id: Number(payload.sub), username: payload.username };
+    req.user = { id : Number(payload.sub), username : payload.username };
     next();
   } catch (err) {
     next(unauthorized('Token galat ya expire ho gaya'));
