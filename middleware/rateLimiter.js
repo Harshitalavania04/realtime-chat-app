@@ -3,7 +3,7 @@ import rateLimit from 'express-rate-limit';
 function tooManyRequests(message){
     return (req,res,next) =>{
         const err = new Error(message);
-        err.status = 409;
+        err.status = 429;
         next(err);
     };
 }
@@ -17,7 +17,7 @@ export const apiLimiter = rateLimit({
 });
 
 export const loginLimiter = rateLimit({
-    windowMs : 15*60*100 ,
+    windowMs : 15*60*1000 ,
     limit : 10,
     skipSuccessfulRequests : true,
     standardHeaders : 'draft-7',
